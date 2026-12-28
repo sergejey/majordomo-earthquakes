@@ -38,7 +38,7 @@
 
     <div class="form-group[#if ERR_RADIUS#] has-error[#endif#]">
      <label for="radius" class="col-lg-3 control-label">
-      Радиус, км:
+      <#LANG_EARTHQUAKES_RADIUS_KM#>
       (*)
      </label>
      <div class="col-lg-9"><input id="radius" name="radius" value="[#RADIUS#]" type="text" class="form-control"></div>
@@ -47,26 +47,26 @@
     <!-- MAGNITUDE (varchar) -->
     <div class="form-group">
      <label for="min_magnitude" class="col-lg-3 control-label">
-      Минимальная магнитуда:
+      <#LANG_EARTHQUAKES_MIN_MAGNITUDE#>
      </label>
      <div class="col-lg-9"><input id="min_magnitude" name="min_magnitude" value="[#MIN_MAGNITUDE#]" type="text" class="form-control"></div>
     </div>
 
     <div class="form-group">
      <label for="alert_message" class="col-lg-3 control-label">
-      Сообщение:
+      <#LANG_EARTHQUAKES_MESSAGE#>
      </label>
      <div class="col-lg-9">
       <input id="alert_message" name="alert_message" value="[#ALERT_MESSAGE#]" type="text" class="form-control">
       <div class="help-block">
-       В тексте можно использовать ключевые слова: %TITLE%, %MAGNITUDE%, %DISTANCE%
+       <#LANG_EARTHQUAKES_MESSAGE_HINT#>
       </div>
      </div>
     </div>
 
     <div class="form-group">
      <label for="alert_level" class="col-lg-3 control-label">
-      Уровень важности:
+      <#LANG_EARTHQUAKES_ALERT_LEVEL#>
      </label>
      <div class="col-lg-9"><input id="alert_level" name="alert_level" value="[#ALERT_LEVEL#]" type="text" class="form-control"></div>
     </div>
@@ -84,7 +84,7 @@
      </label>
      <div class="col-lg-9">
       <input id="linked_method" name="linked_method" value="[#LINKED_METHOD#]" type="text" class="form-control">
-      <div class="help-block">В метод через $params передаются данные события.</div>
+      <div class="help-block"><#LANG_EARTHQUAKES_METHOD_HINT#></div>
      </div>
     </div>
 

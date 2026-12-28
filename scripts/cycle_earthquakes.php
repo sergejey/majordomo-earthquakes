@@ -13,7 +13,7 @@ include_once(DIR_MODULES . 'earthquakes/earthquakes.class.php');
 $earthquakes_module = new earthquakes();
 $earthquakes_module->getConfig();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . ' ' . sprintf($earthquakes_module->t('EARTHQUAKES_LOG_RUNNING', 'running %s'), basename(__FILE__)) . PHP_EOL;
 $latest_check = 0;
 
 $checkEvery = 30;
@@ -62,4 +62,4 @@ while (1) {
     sleep(5);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($earthquakes_module->t('EARTHQUAKES_LOG_CYCLE_CLOSED', 'Unexpected close of cycle: %s'), basename(__FILE__)));

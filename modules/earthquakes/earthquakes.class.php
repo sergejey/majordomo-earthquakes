@@ -20,9 +20,49 @@ class earthquakes extends module
     function __construct()
     {
         $this->name = "earthquakes";
-        $this->title = "Earthquakes";
+        $this->title = $this->t('EARTHQUAKES_MODULE_TITLE', 'Earthquakes');
         $this->module_category = "<#LANG_SECTION_APPLICATIONS#>";
         $this->checkInstalled();
+    }
+
+    /**
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang == 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $this->loadLanguage();
+        $name = 'LANG_' . $key;
+        return defined($name) ? constant($name) : $default;
     }
 
     /**
@@ -256,7 +296,7 @@ class earthquakes extends module
                 $distance = round($this->calculateTheDistance($place_lat, $place_lon, $event['LAT'], $event['LON']) / 1000);
                 $place_radius = $places[$i]['RADIUS'];
                 if ($distance <= $place_radius) {
-                    DebMes("alert " . $event['TITLE'] . " (".$event['EV_UNID']."): $distance < $place_radius", 'earthquakes');
+                    DebMes(sprintf($this->t('EARTHQUAKES_LOG_ALERT', 'alert %s (%s): %s < %s'), $event['TITLE'], $event['EV_UNID'], $distance, $place_radius), 'earthquakes');
 
                     $event['PLACE_ID'] = $places[$i]['ID'];
                     SQLUpdate('eq_events', $event);
