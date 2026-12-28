@@ -38,6 +38,8 @@ $on_page=10;
 $limit=(($page-1)*$on_page).','.$on_page;
 $urlPattern='?page=(:num)&filter='.$filter;
 $paginator = new JasonGrimes\Paginator($res_total['TOTAL'], $on_page, $page, $urlPattern);
+$paginator->setPreviousText($this->t('EARTHQUAKES_PAGE_PREV', 'Previous'));
+$paginator->setNextText($this->t('EARTHQUAKES_PAGE_NEXT', 'Next'));
 $out['PAGINATOR']=$paginator;
 
 
@@ -50,15 +52,15 @@ $out['PAGINATOR']=$paginator;
        $tm = strtotime($res[$i]['ADDED']);
        $diff = time()-$tm;
        if ($diff<20) {
-           $res[$i]['DIFF'] = 'Just now';
+           $res[$i]['DIFF'] = $this->t('EARTHQUAKES_TIME_JUST_NOW', 'Just now');
        } elseif ($diff<60) {
-           $res[$i]['DIFF'] = round($diff/(60)).' seconds ago';;
+           $res[$i]['DIFF'] = sprintf($this->t('EARTHQUAKES_TIME_SECONDS_AGO', '%d seconds ago'), round($diff/(60)));
        } elseif ($diff<60*60) {
-           $res[$i]['DIFF'] = round($diff/(60)).' minutes ago';;
+           $res[$i]['DIFF'] = sprintf($this->t('EARTHQUAKES_TIME_MINUTES_AGO', '%d minutes ago'), round($diff/(60)));
        } elseif ($diff<24*60*60) {
-           $res[$i]['DIFF'] = round($diff/(60*60)).' hours ago';;
+           $res[$i]['DIFF'] = sprintf($this->t('EARTHQUAKES_TIME_HOURS_AGO', '%d hours ago'), round($diff/(60*60)));
        } else {
-           $res[$i]['DIFF']=round($diff/(24*60*60)).' days ago';
+           $res[$i]['DIFF'] = sprintf($this->t('EARTHQUAKES_TIME_DAYS_AGO', '%d days ago'), round($diff/(24*60*60)));
        }
        if ($res[$i]['PLACE_ID']) {
            $distance = $this->calculateTheDistance($res[$i]['LAT'], $res[$i]['LON'],$res[$i]['PLACE_LAT'],$res[$i]['PLACE_LON']);

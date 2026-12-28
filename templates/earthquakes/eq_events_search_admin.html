@@ -3,9 +3,9 @@
 <p>
  <a href="?filter=all"[#if FILTER="all"#] style="font-weight: bold"[#endif#]><#LANG_ALL#></a>
  |
- <a href="?filter=strong"[#if FILTER="strong"#] style="font-weight: bold"[#endif#]>Значительные</a>
+ <a href="?filter=strong"[#if FILTER="strong"#] style="font-weight: bold"[#endif#]><#LANG_EARTHQUAKES_FILTER_STRONG#></a>
  |
- <a href="?filter=near"[#if FILTER="near"#] style="font-weight: bold"[#endif#]>Рядом</a>
+ <a href="?filter=near"[#if FILTER="near"#] style="font-weight: bold"[#endif#]><#LANG_EARTHQUAKES_FILTER_NEAR#></a>
 </p>
 <!-- results -->
 <div class="dynamic_content" id="eq_list">
@@ -16,10 +16,10 @@
  <thead>
  <tr>
   <th>ID</th>
-  <th>Регион</th>
-  <th>Координаты</th>
-  <th>Магнитуда</th>
-  <th>Место</th>
+  <th><#LANG_EARTHQUAKES_REGION#></th>
+  <th><#LANG_EARTHQUAKES_COORDINATES#></th>
+  <th><#LANG_EARTHQUAKES_MAGNITUDE#></th>
+  <th><#LANG_EARTHQUAKES_PLACE#></th>
   <th><#LANG_ADDED#></th>
   <th>&nbsp;</th>
  </tr>
@@ -37,7 +37,7 @@
  </td>
  <td>
   [#if PLACE_ID!="0"#]
-   [#PLACE#] ([#DISTANCE#] Km)
+   [#PLACE#] ([#DISTANCE#] <#LANG_EARTHQUAKES_KM#>)
   [#endif#]
  </td>
  <td>
@@ -45,7 +45,7 @@
  </td>
  <td width="1%" nowrap>
   <div>
-    <a href="?view_mode=delete_eq_events&id=[#ID#]" onClick="return confirm('Are you sure? Please confirm.')" class="btn btn-default" title="Delete"><i class="glyphicon glyphicon-remove"></i></a>
+    <a href="?view_mode=delete_eq_events&id=[#ID#]" onClick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-default" title="<#LANG_DELETE#>"><i class="glyphicon glyphicon-remove"></i></a>
   </div>
  </td>
 </tr>
